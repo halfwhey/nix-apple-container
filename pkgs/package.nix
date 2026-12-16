@@ -4,8 +4,8 @@
   fetchurl,
   xar,
   cpio,
-  version ? "1.7.1",
-  hash ? "sha256-tnOcrz1HylOnjxp+3zJSFCCnXHlBg4w876dfMLgPWpc=",
+  version ? "1.8.0",
+  hash ? "sha256-v6BUEIrQnpPTONWhw+eOs2t1IIk+OGUKrUf/76mE/kU=",
 }:
 
 stdenv.mkDerivation {
