@@ -8,23 +8,19 @@
   hash ? "sha256-Y+LzuhkEwPlEGDUW4xtN6sCcIELOm+3x9V18XpRA/1Y=",
 }:
 
-stdenv.mkDerivation {
-  pname = "kata-kernel";
-  inherit version;
+stdenv.fetchurl {
+  name = "kata-kernel-${version}";
+  url = "https://github.com/kata-containers/kata-containers/releases/download/${version}/kata-static-${version}-arm64.tar.zst";
+  inherit hash;
 
-  outputHash = hash;
-  outputHashMode = "flat";
-
+  downloadToTemp = true;
   nativeBuildInputs = [
-    cacert
-    curl
-    zstd
-    gnutar
+    pkgs.zstd
+    pkgs.gnutar
   ];
-
-  buildCommand = ''
-    curl -L -o kata.tar.zst "https://github.com/kata-containers/kata-containers/releases/download/${version}/kata-static-${version}-arm64.tar.zst"
-    tar --zstd -xf kata.tar.zst ./opt/kata/share/kata-containers/
-    cp -L ./opt/kata/share/kata-containers/vmlinux.container $out
+  postFetch = ''
+    mkdir -p "$TMPDIR/extract"
+    tar --zstd -xf "$downloadedFile" -C "$TMPDIR/extract" ./opt/kata/share/kata-containers/
+    cp -L "$TMPDIR/extract/opt/kata/share/kata-containers/vmlinux.container" "$out"
   '';
 }
